@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akis portfolio</title>
+<meta name="claude:search" content="A Roblox UGC portfolio site called Akis portfolio, for the creator Aki (aki272 on Discord). Visitors browse 3D avatar items they can drag to spin around, an egg-head mask with glasses, a fried chicken mask and a full-body tomato character, sorted into tabs for masks and funny fruits, see the 7,500 Robux commission price and copy the Discord username aki272 to order. Grey page with bright light blue glowing ribbons, a dot grid, orbit rings and drifting light particles, huge heavy uppercase headline, a tilted scrolling ticker, and a blue star cursor that leaves a sparkle trail and bursts into stars on click, and a giant outlined name in the footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;0,900;1,900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#262b33;--ink:#fff;--mute:#d3dae3;--pink:#8fd6ff;--hot:#c2ebff;--card:#30363f;--line:#47505c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:Montserrat,"Arial Black",system-ui,sans-serif;font-weight:900;line-height:1;margin:0;text-transform:uppercase}
+h2{font-size:clamp(36px,6vw,64px)}
+h2 em{color:var(--pink);font-style:normal}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{position:relative;padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.star{fill:var(--pink);filter:drop-shadow(0 0 14px var(--pink))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#262b33e6;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2.4vw,24px);letter-spacing:.5px;white-space:nowrap}
+.logo svg{width:28px;height:28px;flex:none}
+nav ul{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0}
+nav ul a{display:block;padding:10px 14px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{color:var(--pink);border-color:var(--pink)}
+.dc{display:flex;align-items:center;border:1.5px solid var(--pink);border-radius:999px;min-height:48px;padding:0 6px 0 16px;background:#8fd6ff12;box-shadow:0 0 22px #8fd6ff33;font-weight:700;white-space:nowrap}
+.dc svg{width:22px;height:22px;fill:#fff;flex:none}
+.dc .name{padding:0 14px 0 10px;border-right:1px solid #ffffff33}
+.dc button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:none;font-weight:800}
+.dc button svg{width:18px;height:18px;fill:none;stroke:var(--pink);stroke-width:2}
+.dc button:hover{color:var(--pink)}
+@media(max-width:900px){nav ul{display:none}.dc{margin-left:auto}}
+@media(max-width:480px){.dc .name{display:none}.dc{padding-left:6px}}
+
+/* hero */
+.hero{overflow:hidden;background:radial-gradient(ellipse at 85% 40%,#2f74a8 0,transparent 55%),radial-gradient(ellipse at 10% 0,#3b424c 0,transparent 50%),var(--bg);min-height:min(92vh,900px);display:flex;align-items:center}
+.ribbons{position:absolute;right:0;top:0;width:min(62%,900px);height:100%;pointer-events:none;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
+.hero .wrap{position:relative;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff2a;background:#ffffff08;border-radius:999px;padding:8px 18px 8px 10px;font:800 14px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.badge i{width:22px;height:22px;border-radius:6px;background:var(--pink);display:grid;place-items:center}
+.badge i::after{content:"";width:8px;height:8px;background:var(--bg);border-radius:2px;transform:rotate(15deg)}
+.hero h1{font-size:clamp(46px,9.4vw,118px);margin:26px 0 28px;letter-spacing:-1px}
+.hero h1 span{display:block}
+.hero h1 .p{color:var(--pink);text-shadow:0 0 40px #8fd6ff80}
+.hero h1 .i{font-style:italic;font-size:.78em}
+.lede{max-width:780px;font-size:clamp(17px,1.8vw,21px);color:var(--mute);margin:0 0 30px}
+.lede b{color:#fff}
+.lede em{color:var(--pink);font-style:normal}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px;margin-bottom:32px}
+.feat{display:flex;gap:16px;align-items:center;background:#ffffff06;border:1px solid #ffffff1c;border-radius:18px;padding:20px 22px}
+.feat svg{width:40px;height:40px;flex:none}
+.feat h3{font:800 16px Figtree,sans-serif;text-transform:none}
+.feat h3 em{color:var(--pink);font-style:normal}
+.feat p{margin:2px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;font:900 18px Montserrat,sans-serif;border:1.5px solid #ffffff40;transition:transform .15s,box-shadow .15s}
+.btn.pk{background:linear-gradient(180deg,var(--hot),var(--pink));border-color:transparent;color:#08243a;box-shadow:0 0 30px #8fd6ff80}
+.btn:hover{transform:translateY(-2px)}
+.btn.pk:hover{box-shadow:0 0 44px #8fd6ffb0}
+@media(max-width:700px){.feats{grid-template-columns:1fr}}
+
+/* work */
+.work{background:linear-gradient(180deg,var(--bg),#2c3139)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:36px}
+.head p{margin:0;max-width:42ch;color:var(--mute)}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:18px}
+.tabs button{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:800 16px Montserrat,sans-serif;transition:border-color .2s,box-shadow .2s,background .2s}
+.tabs button span{font:700 13px Figtree,sans-serif;background:#ffffff14;border-radius:999px;padding:2px 9px}
+.tabs button:hover{border-color:var(--pink)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--hot),var(--pink));border-color:transparent;color:#08243a;box-shadow:0 0 24px #8fd6ff80}
+.tabs button[aria-selected=true] span{background:#08243a22}
+.none{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 0 34px #8fd6ff45}
+.no{position:absolute;top:14px;left:14px;z-index:1;background:var(--pink);color:#08243a;font:900 13px Montserrat,sans-serif;border-radius:999px;padding:5px 12px}
+.ph{aspect-ratio:1;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 42%,#356a94,#30363f 62%)}
+.ph svg{width:62px;height:62px;fill:none;stroke:var(--pink);stroke-width:1.6}
+.ph div{color:var(--mute);font-weight:600;margin-top:6px}
+.pic{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:28px 28px 34px;background:radial-gradient(ellipse 38% 7% at 50% 92%,#0006,transparent),radial-gradient(circle at 50% 45%,#3d7cad,#30363f 66%)}
+.pic img{position:absolute;left:28px;top:24px;width:calc(100% - 56px);height:calc(100% - 58px);object-fit:contain;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.v3d{position:absolute;inset:0;z-index:1}
+.v3d canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.v3d canvas:active{cursor:grabbing}
+.v3d:focus-visible{outline-offset:-4px}
+.hint3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:#0d1a26cc;border:1px solid #8fd6ff66;color:#d9f2ff;font:700 13px Figtree,sans-serif;white-space:nowrap;pointer-events:none}
+.pic.live img{visibility:hidden}
+.card:hover .pic img{transform:translateY(-8px) scale(1.06) rotate(-2deg)}
+.card h3{font-size:19px;padding:18px 20px 4px}
+.card p{margin:0;padding:0 20px 20px;color:var(--mute)}
+
+/* pricing */
+.price{background:#2c3139;overflow:hidden}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tag{position:relative;border-radius:28px;padding:clamp(28px,4vw,48px);background:linear-gradient(150deg,#8fd6ff,#3a86c8);box-shadow:0 0 70px #8fd6ff66;color:#08243a}
+.tag small{font:800 15px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+.big{font-size:clamp(70px,12vw,150px);letter-spacing:-2px;margin:8px 0 4px}
+.tag p{margin:0;font-size:20px;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-weight:600}
+.steps i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#8fd6ff22;border:1px solid var(--pink);color:var(--pink);font:900 20px Montserrat,sans-serif;font-style:normal}
+.steps b{color:var(--pink)}
+@media(max-width:820px){.price .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about .wrap{max-width:820px;text-align:center}
+.about p{font-size:clamp(18px,2vw,22px);color:var(--mute);margin:22px auto 32px}
+.about .btns{justify-content:center}
+
+footer{border-top:1px solid #ffffff12;padding:28px max(5vw,16px) 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;color:var(--mute)}
+
+/* floating bar */
+.float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:6px;background:#262b33f2;border:1.5px solid var(--pink);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 0 30px #8fd6ff55;font-weight:700;font-size:15px}
+.float a,.float button{min-height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:0;font-weight:800;font-size:15px}
+.float a{background:var(--pink);color:#08243a}
+.float button{background:#ffffff12}
+.float button:hover{background:#ffffff22}
+@media(max-width:560px){.float span{display:none}.float{left:16px;justify-content:center;padding-left:6px}}
+
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--pink);color:#08243a;padding:10px 20px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.on{opacity:1}
+/* hero details */
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#8fd6ff40 1.2px,transparent 1.6px) 0 0/28px 28px;-webkit-mask:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);mask:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);pointer-events:none}
+.hero h1 .p{background:linear-gradient(90deg,#8fd6ff 0,#8fd6ff 35%,#fff 50%,#8fd6ff 65%,#8fd6ff 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.sweep{stroke-dasharray:90 910;animation:sweep 4.5s linear infinite;opacity:.9}
+.sweep.s2{animation-duration:6s;animation-delay:-2s}
+@keyframes sweep{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.orbit{transform-box:view-box;transform-origin:660px 250px;animation:orbit 14s linear infinite}
+.orbit.o2{animation-duration:22s;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.dot{animation:drift var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes drift{to{transform:translate(var(--x),-60px);opacity:.15}}
+.badge i{box-shadow:0 0 0 0 #8fd6ff;animation:ping 2.2s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px #8fd6ff00}}
+h2 em{text-shadow:0 0 28px #8fd6ff99}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,transparent 40%,#ffffff14 50%,transparent 60%) 200% 0/250% 100%;pointer-events:none;transition:background-position .7s}
+.card:hover::after{background-position:-50% 0}
+/* star cursor */
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 1Q18 14 31 16 18 18 16 31 14 18 1 16 14 14 16 1z' fill='%238fd6ff' stroke='%23082a40' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,auto}
+a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 1Q18 14 31 16 18 18 16 31 14 18 1 16 14 14 16 1z' fill='%23ffffff' stroke='%238fd6ff' stroke-width='2.5'/%3E%3C/svg%3E") 16 16,pointer}
+.spark{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;pointer-events:none;z-index:60;background:#8fd6ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .8s ease-out forwards}
+.spark.w{background:#fff}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0) rotate(120deg);opacity:0}}
+
+/* ticker */
+.tick{position:relative;z-index:2;width:104%;margin:-18px -2% 0;transform:rotate(-1.5deg);background:linear-gradient(90deg,#8fd6ff,#c2ebff,#8fd6ff);color:#08243a;overflow:hidden;white-space:nowrap;font:900 clamp(16px,2.2vw,22px) Montserrat,sans-serif;text-transform:uppercase;padding:14px 0;box-shadow:0 0 40px #8fd6ff66}
+.tick div{display:inline-block;animation:run 26s linear infinite}
+.tick span{margin:0 22px}
+.tick i{font-style:normal;opacity:.6}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* section details */
+.work::before,.price::before,.about::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,#8fd6ff,transparent);box-shadow:0 0 18px #8fd6ff}
+.work{background:radial-gradient(ellipse at 0 30%,#8fd6ff14,transparent 45%),linear-gradient(180deg,var(--bg),#2c3139)}
+.price{background:radial-gradient(#8fd6ff22 1.2px,transparent 1.6px) 0 0/26px 26px,radial-gradient(ellipse at 20% 50%,#8fd6ff26,transparent 55%),#2c3139}
+.tag{overflow:hidden}
+.tag::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%) 0 0/300% 100%;animation:tagshine 4s ease-in-out infinite;pointer-events:none}
+@keyframes tagshine{from{background-position:110% 0}60%,to{background-position:-10% 0}}
+.tagstars{position:absolute;right:10px;top:10px;width:45%;fill:#fff}
+.steps li{transition:border-color .2s,transform .2s}
+.steps li:hover{border-color:var(--pink);transform:translateX(6px)}
+.about{overflow:hidden}
+.about::after{content:"";position:absolute;left:50%;top:50%;width:min(560px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed #8fd6ff40;background:radial-gradient(circle,#8fd6ff22,transparent 60%);pointer-events:none}
+.about .wrap{position:relative;z-index:1}
+footer .logo{font-size:18px}
+
+/* more detail */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,#8fd6ff,#fff);box-shadow:0 0 12px #8fd6ff;transform-origin:0 50%;transform:scaleX(0)}
+.feat{transition:border-color .2s,box-shadow .2s,transform .2s}
+.feat:hover{border-color:var(--pink);box-shadow:0 0 26px #8fd6ff33;transform:translateY(-3px)}
+.hint{position:absolute;left:50%;bottom:26px;width:28px;height:44px;margin-left:-14px;border:2px solid #8fd6ff99;border-radius:16px;box-shadow:0 0 16px #8fd6ff44}
+.hint i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#8fd6ff;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:900px),(max-height:760px){.hint{display:none}}
+.work{overflow:hidden}
+.work::after{content:"Akis portfolio";position:absolute;right:-1%;top:clamp(20px,4vw,50px);font:900 clamp(70px,15vw,220px)/1 Montserrat,sans-serif;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px #8fd6ff1f;pointer-events:none}
+.work .wrap{position:relative;z-index:1}
+.card{animation:cardin .5s cubic-bezier(.2,.9,.3,1.2) calc(var(--i,0)*70ms) backwards}
+@keyframes cardin{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.card::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#8fd6ff30,transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover::before{opacity:1}
+.no{z-index:2}
+footer{padding-top:44px}
+footer .wrap{gap:18px}
+.flinks{display:flex;flex-wrap:wrap;gap:4px}
+.flinks a{padding:10px 12px;border-radius:10px;font-weight:700}
+.flinks a:hover,.up:hover{color:var(--pink)}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;font-weight:800;color:#fff}
+.wordmark{font:900 clamp(34px,8.6vw,170px)/1 Montserrat,sans-serif;text-transform:uppercase;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #8fd6ff66;background:linear-gradient(180deg,#8fd6ff33,transparent 80%);-webkit-background-clip:text;background-clip:text;margin:36px 0 20px;letter-spacing:-.02em;overflow:hidden}
+footer .fine{font-size:14px}
+/* title fades from white at the top into light blue, with a shine sweeping over it */
+.hero h1{background:linear-gradient(100deg,transparent 42%,#ffffffd0 50%,transparent 58%) 0 0/250% 100% no-repeat,linear-gradient(180deg,#fff 12%,#c2ebff 45%,#8fd6ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleshine 5s linear infinite}
+.hero h1 .p{background:none;color:transparent;animation:none}
+@keyframes titleshine{from{background-position:130% 0,0 0}to{background-position:-130% 0,0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path class="star" d="M12 0q1.6 10.4 12 12-10.4 1.6-12 12-1.6-10.4-12-12Q10.4 10.4 12 0z"/></svg>Akis portfolio</a>
+    <ul>
+      <li><a href="#home" class="on">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="dc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+      <span class="name">Discord</span>
+      <button class="copy" type="button" aria-label="Copy Discord username aki272">aki272<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<header class="hero band" id="home">
+  <svg class="ribbons" viewBox="0 0 900 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="r1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8fd6ff" stop-opacity="0"/><stop offset=".45" stop-color="#8fd6ff"/><stop offset="1" stop-color="#c9eaff"/></linearGradient>
+      <linearGradient id="r2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f7fc0" stop-opacity="0"/><stop offset=".6" stop-color="#4fa8e8"/><stop offset="1" stop-color="#c2ebff"/></linearGradient>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <path d="M330 940C520 760 700 520 940 170" stroke="#8fd6ff" stroke-width="90" fill="none" opacity=".45" filter="url(#glow)"/>
+    <path d="M330 940C520 760 700 520 940 170" stroke="url(#r2)" stroke-width="70" fill="none" stroke-linecap="round"/>
+    <path d="M470 960C640 800 790 600 960 360" stroke="url(#r1)" stroke-width="46" fill="none" stroke-linecap="round"/>
+    <path d="M470 960C640 800 790 600 960 360" stroke="#fff" stroke-width="6" fill="none" opacity=".35"/>
+    <path d="M660 980C770 880 870 790 960 720" stroke="url(#r2)" stroke-width="40" fill="none" opacity=".55"/>
+    <!-- light sweeping along the ribbons -->
+    <path class="sweep" d="M330 940C520 760 700 520 940 170" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1000"/>
+    <path class="sweep s2" d="M470 960C640 800 790 600 960 360" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" pathLength="1000"/>
+    <!-- orbit rings -->
+    <defs><radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#8fd6ff" stop-opacity=".9"/><stop offset="1" stop-color="#8fd6ff" stop-opacity="0"/></radialGradient></defs>
+    <g stroke="#8fd6ff" fill="none">
+      <circle cx="660" cy="250" r="150" opacity=".35" stroke-width="2"/>
+      <circle cx="660" cy="250" r="230" opacity=".18" stroke-width="2" stroke-dasharray="4 12"/>
+      <circle cx="660" cy="250" r="310" opacity=".1" stroke-width="1.5"/>
+    </g>
+    <g class="orbit"><circle cx="810" cy="250" r="22" fill="url(#orb)"/></g>
+    <g class="orbit o2"><circle cx="660" cy="20" r="16" fill="url(#orb)"/></g>
+    <!-- drifting particles -->
+    <g id="dots"></g>
+  </svg>
+
+  <div class="wrap">
+    <span class="badge"><i></i>Roblox UGC portfolio</span>
+    <h1>
+      <span>Akis portfolio</span>
+      <span class="p">Roblox UGC</span>
+      <span class="i">Creator</span>
+    </h1>
+    <p class="lede">Custom Roblox UGC, <b>made to order</b> and built around <em>your idea</em>. Send me what you want your avatar to wear and I'll make it ready for the catalog.</p>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 9v16l-14 9-14-9V12z" fill="#8fd6ff"/><path d="M20 3l14 9-14 8-14-8z" fill="#cfeaff"/></svg>
+        <div><h3>One price: <em>7,500 Robux</em></h3><p>The same flat price for every commission.</p></div>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12l12-8 12 8-12 26z" fill="#8fd6ff"/><path d="M8 12h24L20 4z" fill="#cfeaff"/></svg>
+        <div><h3>Made for you</h3><p>Each item is designed around your reference pictures.</p></div>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn pk" href="#work">View work →</a>
+      <a class="btn" href="#pricing">Learn more ↓</a>
+    </div>
+  </div>
+  <a class="hint" href="#work" aria-label="Scroll to my work"><i></i></a>
+</header>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="work band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>My <em>work</em></h2>
+      <p>UGC I've made. Message me on Discord for more angles or catalog links.</p>
+    </div>
+    <div class="tabs scroll" id="tabs" role="tablist" aria-label="Item types"></div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="price band" id="pricing">
+  <div class="wrap">
+    <div class="tag">
+      <svg class="tagstars" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M160 18q3 22 22 25-19 3-22 25-3-22-22-25 19-3 22-25z"/>
+        <path d="M182 92q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14z" opacity=".7"/>
+      </svg>
+      <small>Commission price</small>
+      <div class="big">7,500</div>
+      <p>Robux per commission</p>
+    </div>
+    <div>
+      <h2 style="margin-bottom:24px">How to <em>order</em></h2>
+      <ol class="steps">
+        <li><i>1</i><span>Message me on Discord: <b>aki272</b></span></li>
+        <li><i>2</i><span>Send your idea and any reference pictures</span></li>
+        <li><i>3</i><span>Pay <b>7,500 Robux</b> and get your item made</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <h2>About <em>me</em></h2>
+    <p>I'm Aki, and I make Roblox UGC. Got an idea for your avatar? Hit me up on Discord and let's make it.</p>
+    <div class="btns">
+      <button class="btn pk copy" type="button">Copy “aki272”</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path class="star" d="M12 0q1.6 10.4 12 12-10.4 1.6-12 12-1.6-10.4-12-12Q10.4 10.4 12 0z"/></svg>Akis portfolio</a>
+    <div class="flinks"><a href="#home">Home</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
+    <a class="up" href="#home">Back to top ↑</a>
+  </div>
+  <div class="wordmark" aria-hidden="true">Akis portfolio</div>
+  <div class="wrap fine"><span>Roblox UGC portfolio</span><span>Discord: aki272</span></div>
+</footer>
+
+<div class="float">
+  <span>Talk to me on Discord</span>
+  <a href="https://discord.com/app" target="_blank" rel="noopener">Open Discord</a>
+  <button class="copy" type="button">Copy “aki272”</button>
+</div>
+
+<div class="toast" id="toast" role="status">Copied aki272</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  // Items: img is the flat picture; model + tex (exported from Roblox Studio, converted to JSON) make it spinnable
+  const tabs = ['All', 'Masks', 'Funny fruits'];
+  const items = [
+    {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.png", rot:[0, Math.PI, 0]},
+    {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.png", rot:[0, Math.PI, 0]},
+    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI, 0]}
+  ];
+  const ph = '<div class="ph"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><div>Picture goes here</div></div></div>';
+  const grid = document.getElementById('grid'), bar = document.getElementById('tabs');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One 3D viewer per model, kept alive and moved into the card each time the tabs redraw the grid
+  const viewers = new Map();
+  function viewer(item) {
+    if (!window.THREE) return null; // library didn't load: the flat picture stays
+    if (viewers.has(item.model)) return viewers.get(item.model);
+    const wrap = document.createElement('div');
+    wrap.className = 'v3d';
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('aria-label', `3D ${item.name}. Drag, or use the left and right arrow keys, to spin it.`);
+    wrap.innerHTML = '<canvas></canvas><span class="hint3d">Loading 3D…</span>';
+    const canvas = wrap.firstChild, hint = wrap.lastChild;
+    const v = {wrap, ready: false};
+    viewers.set(item.model, v);
+
+    const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+    camera.position.set(0, 0.25, 6.2);
+    camera.lookAt(0, 0, 0);
+    scene.add(new THREE.HemisphereLight(0xe6f6ff, 0x2a3038, 1.0));
+    const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(2, 3, 4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x8fd6ff, 0.9); rim.position.set(-3, 1.5, -3); scene.add(rim);
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+    let rotY = 0, rotX = 0.08, dragging = false, lastX = 0, lastY = 0, idleAt = 0, visible = false, raf = 0;
+
+    const draw = () => {
+      raf = 0;
+      if (!visible) return;
+      if (!still && !dragging && performance.now() > idleAt) rotY += 0.006;
+      pivot.rotation.set(rotX, rotY, 0);
+      renderer.render(scene, camera);
+      if (!still || dragging) raf = requestAnimationFrame(draw);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    const size = () => {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      kick();
+    };
+    const sizer = new ResizeObserver(size);
+    sizer.observe(wrap);
+    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); });
+    seen.observe(wrap);
+
+    canvas.addEventListener('pointerdown', e => {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+      hint.hidden = v.ready;
+      kick();
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.012;
+      rotX = Math.max(-0.6, Math.min(0.6, rotX + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+      kick();
+    });
+    const stop = () => { dragging = false; idleAt = performance.now() + 2500; kick(); };
+    canvas.addEventListener('pointerup', stop);
+    canvas.addEventListener('pointercancel', stop);
+    wrap.addEventListener('keydown', e => {
+      const d = {ArrowLeft: -0.3, ArrowRight: 0.3}[e.key];
+      if (!d) return;
+      e.preventDefault();
+      rotY += d; idleAt = performance.now() + 2500;
+      if (still) { pivot.rotation.set(rotX, rotY, 0); renderer.render(scene, camera); } else kick();
+    });
+
+    (async () => {
+      try {
+        // stream the model so the hint can show real progress
+        const res = await fetch(item.model);
+        if (!res.ok) throw new Error(res.status);
+        const reader = res.body.getReader(), parts = [];
+        let got = 0;
+        for (;;) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          parts.push(value); got += value.length;
+          hint.textContent = `Loading 3D… ${Math.round(got / 1024)} KB`;
+        }
+        const m = JSON.parse(await new Blob(parts).text());
+        const map = await new THREE.TextureLoader().loadAsync(item.tex);
+        map.encoding = THREE.sRGBEncoding;
+        map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(m.p, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv, 2));
+        geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.n, 3));
+        geo.setIndex(m.i);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map, roughness: 0.8, metalness: 0, side: THREE.DoubleSide}));
+        mesh.rotation.set(...(item.rot || [0, 0, 0])); // stand the export upright, face toward the viewer
+        pivot.add(mesh);
+        v.ready = true;
+        hint.textContent = 'Drag to spin';
+        wrap.parentElement?.classList.add('live');
+        kick();
+      } catch (err) {
+        hint.textContent = '3D didn\'t load';
+      }
+    })();
+    return v;
+  }
+  const mountViewers = () => {
+    for (const pic of grid.querySelectorAll('.pic[data-model]')) {
+      const v = viewer(items.find(i => i.model === pic.dataset.model));
+      if (!v) continue;
+      pic.append(v.wrap);
+      pic.classList.toggle('live', v.ready);
+    }
+  };
+
+  const show = t => {
+    const list = items.filter(i => t === 'All' || i.cat === t);
+    grid.innerHTML = list.length ? list.map((i, k) =>
+      `<article class="card" style="--i:${k}"><span class="no">${i.cat}</span>${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}</div>` : ph}<h3>${i.name}</h3><p>${i.note}</p></article>`
+    ).join('') : '<p class="none">Nothing here yet. Check back soon.</p>';
+    for (const b of bar.children) b.setAttribute('aria-selected', b.dataset.t === t);
+    mountViewers();
+  };
+  bar.innerHTML = tabs.map(t =>
+    `<button type="button" role="tab" data-t="${t}">${t}<span>${t === 'All' ? items.length : items.filter(i => i.cat === t).length}</span></button>`
+  ).join('');
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.t); });
+  bar.addEventListener('keydown', e => {
+    const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return;
+    const bs = [...bar.children], i = (bs.indexOf(document.activeElement) + d + bs.length) % bs.length;
+    bs[i].focus(); show(bs[i].dataset.t);
+  });
+  show('All');
+
+  // glowing particles drifting up in the header
+  document.getElementById('dots').innerHTML = Array.from({length: 22}, (_, k) => {
+    const x = 80 + ((k * 137) % 800), y = 120 + ((k * 263) % 740), r = 2 + (k % 4) * 1.6;
+    return `<circle class="dot" cx="${x}" cy="${y}" r="${r}" fill="${k % 3 ? '#8fd6ff' : '#fff'}" opacity=".85" style="--t:${5 + k % 5}s;--d:-${k % 7}s;--x:${(k % 5 - 2) * 14}px"/>`;
+  }).join('');
+
+  const tickWords = ['Masks', 'Funny fruits', '7,500 Robux', 'Made to order', 'Discord: aki272'];
+  const tickRun = tickWords.map(w => `<span>${w}</span><i>✦</i>`).join('');
+  document.getElementById('tick').innerHTML = tickRun + tickRun;
+
+  // sparkle trail behind the star cursor (mouse only, off for reduced motion)
+  if (matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+    let last = 0, n = 0;
+    addEventListener('pointermove', e => {
+      if (e.timeStamp - last < 45) return;
+      last = e.timeStamp;
+      const s = document.createElement('span');
+      s.className = 'spark' + (n++ % 3 ? '' : ' w');
+      s.style.translate = `${e.clientX}px ${e.clientY}px`;
+      s.style.setProperty('--x', (Math.random() * 30 - 15) + 'px');
+      s.style.setProperty('--y', (Math.random() * 24 + 8) + 'px');
+      s.addEventListener('animationend', () => s.remove());
+      document.body.append(s);
+    }, {passive: true});
+
+    // burst of stars on click
+    addEventListener('pointerdown', e => {
+      for (let k = 0; k < 10; k++) {
+        const s = document.createElement('span'), a = k / 10 * Math.PI * 2, d = 40 + Math.random() * 30;
+        s.className = 'spark' + (k % 2 ? ' w' : '');
+        s.style.translate = `${e.clientX}px ${e.clientY}px`;
+        s.style.setProperty('--x', Math.cos(a) * d + 'px');
+        s.style.setProperty('--y', Math.sin(a) * d + 'px');
+        s.addEventListener('animationend', () => s.remove());
+        document.body.append(s);
+      }
+    });
+  }
+
+  // glow that follows the mouse on item cards
+  grid.addEventListener('pointermove', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px');
+    c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
+
+  // scroll progress bar under the nav
+  const prog = document.getElementById('prog');
+  let ticking = false;
+  const setProg = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(setProg); } }, {passive: true});
+  setProg();
+
+  const toast = document.getElementById('toast');
+  let tm;
+  for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('aki272'); toast.textContent = 'Copied aki272'; }
+    catch { toast.textContent = 'Discord: aki272'; }
+    toast.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => toast.classList.remove('on'), 1800);
+  });
+
+  // highlight the nav link for the section in view
+  const links = document.querySelectorAll('nav ul a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('header[id],section[id]').forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
