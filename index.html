@@ -104,8 +104,6 @@ nav ul a.on{color:var(--ink);background:#dff3ff}
 .card p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .norig{max-width:480px;margin:0 0 22px;padding:14px 18px;border:1.5px solid var(--sky);border-radius:14px;background:#8fd6ff1f;color:#dbe6ef;font-size:16px}
 .norig b{display:block;margin-bottom:4px;font:800 19px/1.3 Unbounded,sans-serif;color:var(--sky)}
-.rig{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:var(--slate);color:#fff;font-weight:700;font-size:15px}
-.rig b{display:block;font:800 16px Unbounded,sans-serif;color:#8fd6ff}
 .sold{position:absolute;left:10px;top:10px;z-index:1;padding:5px 12px;border-radius:10px;background:#c62f3b;color:#fff;font:800 14px Unbounded,sans-serif;text-transform:uppercase;pointer-events:none}
 .no{flex:none;font-size:12px;font-weight:800;color:var(--deep);background:#dff3ff;border-radius:8px;padding:4px 9px}
 .colors{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px 8px}
@@ -187,7 +185,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
         <div class="open"><i></i>Commissions open</div>
         <h1>Aki makes<br>Roblox UGC</h1>
         <p class="lede">Masks, funny fruits and full characters for your avatar, <b>made to order</b> from your idea and ready for the catalog.</p>
-        <p class="norig"><b>Rigged in Blender. No Auto Setup.</b>That's how I did the tomato and the donkey. Want yours done the same way? Just ask.</p>
+        <p class="norig"><b>Every character comes fully rigged. No Auto Setup used.</b>You get a custom R15 rig that already walks, runs and jumps in game.</p>
         <div class="stats">
           <span><b>7,500</b> Robux per item</span>
           <span><b>3,000</b> Robux hats</span>
@@ -277,14 +275,14 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   // Items: img is the flat picture; model + tex (exported from Roblox Studio, converted to JSON) make it spinnable
   const tabs = ['All', 'Masks', 'Funny fruits', 'Characters'];
   const items = [
-    {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.png", rot:[0, Math.PI, 0]},
-    {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.png", rot:[0, Math.PI, 0]},
-    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", sold:true, rig:true, img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI / 2, 0]},
+    {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.webp", rot:[0, Math.PI, 0]},
+    {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.webp", rot:[0, Math.PI, 0]},
+    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", sold:true, img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.webp", rot:[0, Math.PI / 2, 0]},
     {cat:"Funny fruits", name:"Strawberry", note:"Chubby strawberry with a leafy top", model:"models/strawberry.json", tex:"models/strawberry.webp"},
     {cat:"Funny fruits", name:"Potato", note:"Cheeky little potato baby", model:"models/potato.json", tex:"models/potato.webp"},
-    {cat:"Characters", name:"Minion cat", note:"Fluffy black cat in denim dungarees", model:"models/minion-cat.json", tex:"models/minion-cat.png"}, // exported already facing the viewer
-    {cat:"Characters", name:"Barn owl", note:"Little barn owl with big shiny eyes", model:"models/owl.json", tex:"models/owl.png", rot:[0, Math.PI, 0], colors:[
-      {name:"Default", dot:"#dcae78", tex:"models/owl.png"},
+    {cat:"Characters", name:"Minion cat", note:"Fluffy black cat in denim dungarees", model:"models/minion-cat.json", tex:"models/minion-cat.webp"}, // exported already facing the viewer
+    {cat:"Characters", name:"Barn owl", note:"Little barn owl with big shiny eyes", model:"models/owl.json", tex:"models/owl.webp", rot:[0, Math.PI, 0], colors:[
+      {name:"Default", dot:"#dcae78", tex:"models/owl.webp"},
       {name:"White", dot:"#f7f9fb", tex:"models/owl-white.webp"},
       {name:"Brown", dot:"#7d4a29", tex:"models/owl-brown.webp"},
       {name:"Black", dot:"#22242a", tex:"models/owl-black.webp"},
@@ -295,7 +293,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     {cat:"Characters", name:"Seal man", note:"Half seal, half man, red lips", model:"models/seal-man.json", tex:"models/seal-man.webp"},
     {cat:"Characters", name:"Pigeon guy", note:"Pigeon in an orange 67 hoodie", model:"models/pigeon-guy.json", tex:"models/pigeon-guy.webp"},
     {cat:"Characters", name:"Bear suit", note:"Black bear with big yellow shoes", model:"models/bear-suit.json", tex:"models/bear-suit.webp"},
-    {cat:"Characters", name:"Donkey", note:"Tall grey donkey with huge ears", sold:true, rig:true, model:"models/donkey.json", tex:"models/donkey.webp"},
+    {cat:"Characters", name:"Donkey", note:"Tall grey donkey with huge ears", sold:true, model:"models/donkey.json", tex:"models/donkey.webp"},
     {cat:"Characters", name:"Mushroom guy", note:"Skinny guy with a red mushroom cap", model:"models/mushroom-guy.json", tex:"models/mushroom-guy.webp"},
     {cat:"Characters", name:"Coral guy", note:"Grumpy guy growing coral on his head", model:"models/coral-guy.json", tex:"models/coral-guy.webp"},
     {cat:"Characters", name:"Bread guy", note:"Messy eater with a bread bun hat", model:"models/bread-guy.json", tex:"models/bread-guy.webp"}
@@ -362,13 +360,16 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     };
     const sizer = new ResizeObserver(size);
     sizer.observe(wrap);
-    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { load(); kick(); } });
+    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); });
     seen.observe(wrap);
+    // start loading before the card is on screen
+    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, {rootMargin: '700px'}).observe(wrap);
 
     canvas.addEventListener('pointerdown', e => {
       dragging = true; lastX = e.clientX; lastY = e.clientY;
       canvas.setPointerCapture(e.pointerId);
       hint.hidden = v.ready;
+      load(); // a tap retries a model that failed
       kick();
     });
     canvas.addEventListener('pointermove', e => {
@@ -394,7 +395,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       map.encoding = THREE.sRGBEncoding;
       map.anisotropy = gl.capabilities.getMaxAnisotropy();
       return map;
-    });
+    }).catch(err => { delete maps[src]; throw err; }); // forget a failed download so it can be retried
     let mesh, started = false;
     v.recolor = async () => { // put item.tex on the model
       if (!mesh) return; // still loading: load() reads item.tex when it gets there
@@ -407,17 +408,16 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
         hint.textContent = 'Drag to spin';
         kick();
       } catch {
-        delete maps[tex];
         hint.textContent = 'Color didn\'t load, tap it again';
         hint.hidden = false;
       }
     };
-    const load = async () => { // runs once, the first time the card scrolls into view
+    const load = async (tries = 3) => { // runs once, when the card gets close; a dropped download is retried
       if (started) return;
       started = true;
       try {
         // stream the model so the hint can show real progress
-        const res = await fetch(item.model);
+        const res = await fetch(item.model, {signal: AbortSignal.timeout(30000)});
         if (!res.ok) throw new Error(res.status);
         const reader = res.body.getReader(), parts = [];
         let got = 0;
@@ -442,8 +442,10 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
         wrap.parentElement?.classList.add('live');
         kick();
         if (tex !== item.tex) v.recolor();
-      } catch (err) {
-        hint.textContent = '3D didn\'t load';
+      } catch {
+        started = false;
+        if (tries > 1) setTimeout(load, 1500, tries - 1);
+        else hint.textContent = '3D didn\'t load, tap to retry';
       }
     };
     return v;
@@ -464,7 +466,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const show = t => {
     const list = items.filter(i => t === 'All' || i.cat === t);
     grid.innerHTML = list.length ? list.map((i, k) =>
-      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}${i.sold ? '<span class="sold">Sold</span>' : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p></div><span class="no">${i.cat}</span></div>${i.rig ? '<div class="rig"><b>No Auto Setup</b>Rigged in Blender</div>' : ''}${i.colors ? `<div class="colors" role="group" aria-label="${i.name} color">${i.colors.map(c => `<button type="button" data-tex="${c.tex}" style="--dot:${c.dot}" aria-pressed="${c.tex === i.tex}">${c.name}</button>`).join('')}</div>` : ''}</article>`
+      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}${i.sold ? '<span class="sold">Sold</span>' : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p></div><span class="no">${i.cat}</span></div>${i.colors ? `<div class="colors" role="group" aria-label="${i.name} color">${i.colors.map(c => `<button type="button" data-tex="${c.tex}" style="--dot:${c.dot}" aria-pressed="${c.tex === i.tex}">${c.name}</button>`).join('')}</div>` : ''}</article>`
     ).join('') : '<p class="none">Nothing here yet. Check back soon.</p>';
     for (const b of bar.children) b.setAttribute('aria-selected', b.dataset.t === t);
     mountViewers();
