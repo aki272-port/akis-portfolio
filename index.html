@@ -190,7 +190,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           <span><b>7,500</b> Robux per item</span>
           <span><b>3,000</b> Robux hats</span>
           <span><b>0</b> paid up front</span>
-          <span><b id="count">18</b> items made</span>
+          <span><b id="count">17</b> items made</span>
         </div>
         <div class="btns">
           <a class="btn go" href="#work">See my work</a>
@@ -277,8 +277,10 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const items = [
     {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.webp", rot:[0, Math.PI, 0]},
     {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.webp", rot:[0, Math.PI, 0]},
-    {cat:"Masks", name:"Mango can mask", note:"Blue skeleton can with a face window", model:"models/mango-can.json", tex:"models/mango-can.webp"},
-    {cat:"Masks", name:"Punch can mask", note:"Pink lightning can with a face window", model:"models/punch-can.json", tex:"models/punch-can.webp"},
+    {cat:"Masks", name:"Can mask", note:"Energy drink can with a face window", model:"models/mango-can.json", tex:"models/mango-can.webp", colors:[ // each can is its own model
+      {name:"Blue", dot:"#1fa9e4", model:"models/mango-can.json", tex:"models/mango-can.webp"},
+      {name:"Pink", dot:"#e8264f", model:"models/punch-can.json", tex:"models/punch-can.webp"}
+    ]},
     {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", sold:true, img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.webp", rot:[0, Math.PI / 2, 0]},
     {cat:"Funny fruits", name:"Strawberry", note:"Chubby strawberry with a leafy top", model:"models/strawberry.json", tex:"models/strawberry.webp"},
     {cat:"Funny fruits", name:"Potato", note:"Cheeky little potato baby", model:"models/potato.json", tex:"models/potato.webp"},
@@ -398,13 +400,35 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       map.anisotropy = gl.capabilities.getMaxAnisotropy();
       return map;
     }).catch(err => { delete maps[src]; throw err; }); // forget a failed download so it can be retried
+    const shapes = {}; // models already fetched, same idea
+    const geometry = src => shapes[src] ??= (async () => {
+      // stream the model so the hint can show real progress
+      const res = await fetch(src, {signal: AbortSignal.timeout(30000)});
+      if (!res.ok) throw new Error(res.status);
+      const reader = res.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        if (src === item.model) hint.textContent = `Loading 3D… ${Math.round(got / 1024)} KB`;
+      }
+      const m = JSON.parse(await new Blob(parts).text());
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.p, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv, 2));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.n, 3));
+      geo.setIndex(m.i);
+      return geo;
+    })().catch(err => { delete shapes[src]; throw err; });
     let mesh, started = false;
-    v.recolor = async () => { // put item.tex on the model
-      if (!mesh) return; // still loading: load() reads item.tex when it gets there
-      const tex = item.tex;
+    v.recolor = async () => { // show item.model with item.tex on it
+      if (!mesh) return; // still loading: load() checks item.tex when it gets there
+      const {tex, model} = item;
       try {
-        const map = await texture(tex);
+        const [geo, map] = await Promise.all([geometry(model), texture(tex)]);
         if (tex !== item.tex) return; // another color was picked meanwhile
+        mesh.geometry = geo;
         mesh.material.map = map;
         rotY = 0; idleAt = performance.now() + 2500; // turn to face the viewer so the new color shows
         hint.textContent = 'Drag to spin';
@@ -418,24 +442,8 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       if (started) return;
       started = true;
       try {
-        // stream the model so the hint can show real progress
-        const res = await fetch(item.model, {signal: AbortSignal.timeout(30000)});
-        if (!res.ok) throw new Error(res.status);
-        const reader = res.body.getReader(), parts = [];
-        let got = 0;
-        for (;;) {
-          const {done, value} = await reader.read();
-          if (done) break;
-          parts.push(value); got += value.length;
-          hint.textContent = `Loading 3D… ${Math.round(got / 1024)} KB`;
-        }
-        const m = JSON.parse(await new Blob(parts).text());
-        const tex = item.tex, map = await texture(tex);
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(m.p, 3));
-        geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv, 2));
-        geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.n, 3));
-        geo.setIndex(m.i);
+        const {tex, model} = item;
+        const [geo, map] = await Promise.all([geometry(model), texture(tex)]);
         mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map, roughness: 0.8, metalness: 0, side: THREE.DoubleSide}));
         mesh.rotation.set(...(item.rot || [0, 0, 0])); // stand the export upright, face toward the viewer
         pivot.add(mesh);
@@ -484,11 +492,13 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   });
   show('All');
 
-  // color buttons: swap the texture on that card's model
+  // color buttons: swap the texture (and the model, if that color has its own) on that card
   grid.addEventListener('click', e => {
     const b = e.target.closest('.colors button'); if (!b) return;
-    const item = items.find(i => i.model === b.closest('.card').querySelector('.pic').dataset.model);
-    item.tex = b.dataset.tex;
+    const pic = b.closest('.card').querySelector('.pic'), item = items.find(i => i.model === pic.dataset.model);
+    const color = item.colors.find(c => c.tex === b.dataset.tex);
+    item.tex = color.tex;
+    if (color.model) pic.dataset.model = item.model = color.model;
     for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b);
     viewers.get(item)?.recolor();
   });
