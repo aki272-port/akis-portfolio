@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akis portfolio</title>
-<meta name="claude:search" content="A Roblox UGC portfolio site called Akis portfolio, for the creator Aki (aki272 on Discord). Bright light grey page with light blue accents and a rounded wide font. A dark showcase panel at the top shows the egg-head mask spinning in 3D on a glowing turntable next to the headline Aki makes Roblox UGC. Visitors browse 3D avatar items they can drag to spin, an egg-head mask with glasses, a fried chicken mask, a full-body tomato, a minion cat and a little barn owl, sorted with a tab switcher, see the 7,500 Robux price on a ticket-style card with a timeline of how to order, and copy the Discord username aki272. Blue star cursor with a sparkle trail.">
+<meta name="claude:search" content="A Roblox UGC portfolio site called Akis portfolio, for the creator Aki (aki272 on Discord). Bright light grey page with light blue accents and a rounded wide font. A dark showcase panel at the top shows the egg-head mask spinning in 3D on a glowing turntable next to the headline Aki makes Roblox UGC. Visitors browse 3D avatar items they can drag to spin, masks, funny fruits and full characters such as a mushroom cat, a muscle rooster and a barn owl whose color changes with a row of color buttons, sorted with a tab switcher, see the prices on a ticket-style card (7,500 Robux per item, hats 3,000, recolors 2,000 extra) with a timeline of how to order, and copy the Discord username aki272. Blue star cursor with a sparkle trail.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23222932'/%3E%3Cpath d='M16 2.5Q18.6 13.4 29.5 16 18.6 18.6 16 29.5 13.4 18.6 2.5 16 13.4 13.4 16 2.5z' fill='%238fd6ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -102,20 +103,28 @@ nav ul a.on{color:var(--ink);background:#dff3ff}
 .card h3{font-size:16px}
 .card p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .no{flex:none;font-size:12px;font-weight:800;color:var(--deep);background:#dff3ff;border-radius:8px;padding:4px 9px}
+.colors{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px 8px}
+.colors button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 9px 0 7px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.colors button::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--dot);border:2px solid #1d273340}
+.colors button:hover{border-color:var(--sky)}
+.colors button[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 14px #8fd6ffcc}
 .card::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#8fd6ff26,transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
 .card:hover::before{opacity:1}
 
 /* pricing: ticket + timeline */
 .price .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
 .ticket{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,40px);box-shadow:0 20px 50px #1d27331a;transform:rotate(-2deg)}
-.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
-.ticket::before{left:-18px}
-.ticket::after{right:-18px}
+.tear::before,.tear::after{content:"";position:absolute;top:-18px;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tear::before{left:calc(-10px - clamp(26px,4vw,40px))}
+.tear::after{right:calc(-10px - clamp(26px,4vw,40px))}
 .ticket small{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-size:13px}
 .big{font-size:clamp(60px,9vw,110px);margin:6px 0 0;color:var(--ink)}
 .big span{color:var(--deep)}
 .ticket .unit{font-weight:700;font-size:19px;margin:4px 0 0}
-.ticket .tear{border-top:2px dashed var(--line);margin:28px -8px 18px}
+.ticket .tear{position:relative;border-top:2px dashed var(--line);margin:28px -8px 18px}
+.rates{list-style:none;margin:0 0 18px;padding:0}
+.rates li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-weight:700;font-size:19px}
+.rates b{font:800 22px Unbounded,sans-serif;color:var(--deep)}
 .ticket .fine{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
 .steps{list-style:none;margin:26px 0 0;padding:0;position:relative}
 .steps::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(var(--deep) 0 6px,transparent 6px 12px)}
@@ -174,9 +183,10 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
         <h1>Aki makes<br>Roblox UGC</h1>
         <p class="lede">Masks, funny fruits and full characters for your avatar, <b>made to order</b> from your idea and ready for the catalog.</p>
         <div class="stats">
-          <span><b>7,500</b> Robux flat</span>
+          <span><b>7,500</b> Robux per item</span>
+          <span><b>3,000</b> Robux hats</span>
           <span><b>0</b> paid up front</span>
-          <span><b id="count">4</b> items made</span>
+          <span><b id="count">16</b> items made</span>
         </div>
         <div class="btns">
           <a class="btn go" href="#work">See my work</a>
@@ -210,7 +220,11 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       <div class="big">7,500</div>
       <p class="unit">Robux per item</p>
       <div class="tear"></div>
-      <div class="fine"><span>Same price for everything</span><span>Pay after</span></div>
+      <ul class="rates">
+        <li>Hats <b>3,000</b></li>
+        <li>Any recolor <b>+2,000</b></li>
+      </ul>
+      <div class="fine"><span>All prices in Robux</span><span>Pay after</span></div>
     </div>
     <div>
       <div class="kicker">Pricing</div>
@@ -218,7 +232,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       <ol class="steps">
         <li><i>1</i><span>Message me on Discord: <b>aki272</b></span></li>
         <li><i>2</i><span>Send your idea and any reference pictures</span></li>
-        <li><i>3</i><span>I make it first. Only pay <b>7,500 Robux</b> if you like it</span></li>
+        <li><i>3</i><span>I make it first. <b>Only pay if you like it</b></span></li>
       </ol>
     </div>
   </div>
@@ -259,9 +273,26 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const items = [
     {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.png", rot:[0, Math.PI, 0]},
     {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.png", rot:[0, Math.PI, 0]},
-    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI, 0]},
+    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI / 2, 0]},
+    {cat:"Funny fruits", name:"Strawberry", note:"Chubby strawberry with a leafy top", model:"models/strawberry.json", tex:"models/strawberry.webp"},
+    {cat:"Funny fruits", name:"Potato", note:"Cheeky little potato baby", model:"models/potato.json", tex:"models/potato.webp"},
     {cat:"Characters", name:"Minion cat", note:"Fluffy black cat in denim dungarees", model:"models/minion-cat.json", tex:"models/minion-cat.png"}, // exported already facing the viewer
-    {cat:"Characters", name:"Barn owl", note:"Little barn owl with big shiny eyes", model:"models/owl.json", tex:"models/owl.png"}
+    {cat:"Characters", name:"Barn owl", note:"Little barn owl with big shiny eyes", model:"models/owl.json", tex:"models/owl.png", rot:[0, Math.PI, 0], colors:[
+      {name:"Default", dot:"#dcae78", tex:"models/owl.png"},
+      {name:"White", dot:"#f7f9fb", tex:"models/owl-white.webp"},
+      {name:"Brown", dot:"#7d4a29", tex:"models/owl-brown.webp"},
+      {name:"Black", dot:"#22242a", tex:"models/owl-black.webp"},
+      {name:"Grey", dot:"#98a3b5", tex:"models/owl-grey.webp"}
+    ]},
+    {cat:"Characters", name:"Mushroom cat", note:"Fluffy white cat with a mushroom cap", model:"models/mushroom-cat.json", tex:"models/mushroom-cat.webp"},
+    {cat:"Characters", name:"Muscle rooster", note:"Rooster who never skips the gym", model:"models/muscle-rooster.json", tex:"models/muscle-rooster.webp"},
+    {cat:"Characters", name:"Seal man", note:"Half seal, half man, red lips", model:"models/seal-man.json", tex:"models/seal-man.webp"},
+    {cat:"Characters", name:"Pigeon guy", note:"Pigeon in an orange 67 hoodie", model:"models/pigeon-guy.json", tex:"models/pigeon-guy.webp"},
+    {cat:"Characters", name:"Bear suit", note:"Black bear with big yellow shoes", model:"models/bear-suit.json", tex:"models/bear-suit.webp"},
+    {cat:"Characters", name:"Donkey", note:"Tall grey donkey with huge ears", model:"models/donkey.json", tex:"models/donkey.webp"},
+    {cat:"Characters", name:"Mushroom guy", note:"Skinny guy with a red mushroom cap", model:"models/mushroom-guy.json", tex:"models/mushroom-guy.webp"},
+    {cat:"Characters", name:"Coral guy", note:"Grumpy guy growing coral on his head", model:"models/coral-guy.json", tex:"models/coral-guy.webp"},
+    {cat:"Characters", name:"Bread guy", note:"Messy eater with a bread bun hat", model:"models/bread-guy.json", tex:"models/bread-guy.webp"}
   ];
   const ph = '<div class="ph">Picture goes here</div>';
   const grid = document.getElementById('grid'), bar = document.getElementById('tabs');
@@ -270,6 +301,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
   // One 3D viewer per item object, kept alive and moved into the card each time the tabs redraw the grid
   const viewers = new Map();
+  let gl; // one WebGL renderer draws every card, because browsers only allow about 16; each card shows its frame on a 2D canvas
   function viewer(item) {
     if (!window.THREE) return null; // library didn't load: the flat picture stays
     if (viewers.has(item)) return viewers.get(item);
@@ -279,13 +311,14 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     wrap.setAttribute('role', 'img');
     wrap.setAttribute('aria-label', `3D ${item.name}. Drag, or use the left and right arrow keys, to spin it.`);
     wrap.innerHTML = '<canvas></canvas><span class="hint3d">Loading 3D…</span>';
-    const canvas = wrap.firstChild, hint = wrap.lastChild;
+    const canvas = wrap.firstChild, hint = wrap.lastChild, ctx = canvas.getContext('2d');
     const v = {wrap, ready: false};
     viewers.set(item, v);
 
-    const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
+    if (!gl) {
+      gl = new THREE.WebGLRenderer({alpha: true, antialias: true});
+      gl.outputEncoding = THREE.sRGBEncoding;
+    }
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     camera.position.set(0, 0.25, 6.2);
     camera.lookAt(0, 0, 0);
@@ -296,26 +329,34 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     scene.add(pivot);
     let rotY = 0, rotX = 0.08, dragging = false, lastX = 0, lastY = 0, idleAt = 0, visible = false, raf = 0;
 
+    const paint = () => {
+      const {width: w, height: h} = canvas;
+      if (gl.domElement.width !== w || gl.domElement.height !== h) gl.setSize(w, h, false);
+      pivot.rotation.set(rotX, rotY, 0);
+      gl.render(scene, camera);
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(gl.domElement, 0, 0);
+    };
     const draw = () => {
       raf = 0;
       if (!visible) return;
       if (!still && !dragging && performance.now() > idleAt) rotY += 0.006;
-      pivot.rotation.set(rotX, rotY, 0);
-      renderer.render(scene, camera);
+      paint();
       if (!still || dragging) raf = requestAnimationFrame(draw);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
     const size = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
       if (!w || !h) return;
-      renderer.setSize(w, h, false);
+      const dpr = Math.min(devicePixelRatio, 2);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       kick();
     };
     const sizer = new ResizeObserver(size);
     sizer.observe(wrap);
-    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); });
+    const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { load(); kick(); } });
     seen.observe(wrap);
 
     canvas.addEventListener('pointerdown', e => {
@@ -339,10 +380,35 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
       if (!d) return;
       e.preventDefault();
       rotY += d; idleAt = performance.now() + 2500;
-      if (still) { pivot.rotation.set(rotX, rotY, 0); renderer.render(scene, camera); } else kick();
+      if (still) paint(); else kick();
     });
 
-    (async () => {
+    const maps = {}; // textures already fetched, so going back to a color is instant
+    const texture = src => maps[src] ??= new THREE.TextureLoader().loadAsync(src).then(map => {
+      map.encoding = THREE.sRGBEncoding;
+      map.anisotropy = gl.capabilities.getMaxAnisotropy();
+      return map;
+    });
+    let mesh, started = false;
+    v.recolor = async () => { // put item.tex on the model
+      if (!mesh) return; // still loading: load() reads item.tex when it gets there
+      const tex = item.tex;
+      try {
+        const map = await texture(tex);
+        if (tex !== item.tex) return; // another color was picked meanwhile
+        mesh.material.map = map;
+        rotY = 0; idleAt = performance.now() + 2500; // turn to face the viewer so the new color shows
+        hint.textContent = 'Drag to spin';
+        kick();
+      } catch {
+        delete maps[tex];
+        hint.textContent = 'Color didn\'t load, tap it again';
+        hint.hidden = false;
+      }
+    };
+    const load = async () => { // runs once, the first time the card scrolls into view
+      if (started) return;
+      started = true;
       try {
         // stream the model so the hint can show real progress
         const res = await fetch(item.model);
@@ -356,25 +422,24 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
           hint.textContent = `Loading 3D… ${Math.round(got / 1024)} KB`;
         }
         const m = JSON.parse(await new Blob(parts).text());
-        const map = await new THREE.TextureLoader().loadAsync(item.tex);
-        map.encoding = THREE.sRGBEncoding;
-        map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const tex = item.tex, map = await texture(tex);
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(m.p, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(m.uv, 2));
         geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.n, 3));
         geo.setIndex(m.i);
-        const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map, roughness: 0.8, metalness: 0, side: THREE.DoubleSide}));
+        mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map, roughness: 0.8, metalness: 0, side: THREE.DoubleSide}));
         mesh.rotation.set(...(item.rot || [0, 0, 0])); // stand the export upright, face toward the viewer
         pivot.add(mesh);
         v.ready = true;
         hint.textContent = 'Drag to spin';
         wrap.parentElement?.classList.add('live');
         kick();
+        if (tex !== item.tex) v.recolor();
       } catch (err) {
         hint.textContent = '3D didn\'t load';
       }
-    })();
+    };
     return v;
   }
   const mountViewers = () => {
@@ -393,7 +458,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const show = t => {
     const list = items.filter(i => t === 'All' || i.cat === t);
     grid.innerHTML = list.length ? list.map((i, k) =>
-      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p></div><span class="no">${i.cat}</span></div></article>`
+      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p></div><span class="no">${i.cat}</span></div>${i.colors ? `<div class="colors" role="group" aria-label="${i.name} color">${i.colors.map(c => `<button type="button" data-tex="${c.tex}" style="--dot:${c.dot}" aria-pressed="${c.tex === i.tex}">${c.name}</button>`).join('')}</div>` : ''}</article>`
     ).join('') : '<p class="none">Nothing here yet. Check back soon.</p>';
     for (const b of bar.children) b.setAttribute('aria-selected', b.dataset.t === t);
     mountViewers();
@@ -409,7 +474,16 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   });
   show('All');
 
-  const tickWords = ['Masks', 'Funny fruits', 'Characters', '7,500 Robux', 'Made to order', 'Discord: aki272'];
+  // color buttons: swap the texture on that card's model
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.colors button'); if (!b) return;
+    const item = items.find(i => i.model === b.closest('.card').querySelector('.pic').dataset.model);
+    item.tex = b.dataset.tex;
+    for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b);
+    viewers.get(item)?.recolor();
+  });
+
+  const tickWords = ['Masks', 'Funny fruits', 'Characters', '7,500 Robux', 'Hats 3,000 Robux', 'Recolors +2,000', 'Made to order', 'Discord: aki272'];
   const tickRun = tickWords.map(w => `<span>${w}</span><i>✦</i>`).join('');
   document.getElementById('tick').innerHTML = tickRun + tickRun;
 
