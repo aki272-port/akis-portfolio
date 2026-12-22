@@ -102,7 +102,8 @@ nav ul a.on{color:var(--ink);background:#dff3ff}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 8px 6px}
 .card h3{font-size:16px}
 .card p{margin:2px 0 0;font-size:15px;color:var(--mute)}
-.card .rig{font-weight:700;color:var(--ink);font-size:14px}
+.rig{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:var(--slate);color:#fff;font-weight:700;font-size:15px}
+.rig b{display:block;font:800 16px Unbounded,sans-serif;color:#8fd6ff}
 .sold{position:absolute;left:10px;top:10px;z-index:1;padding:5px 12px;border-radius:10px;background:#c62f3b;color:#fff;font:800 14px Unbounded,sans-serif;text-transform:uppercase;pointer-events:none}
 .no{flex:none;font-size:12px;font-weight:800;color:var(--deep);background:#dff3ff;border-radius:8px;padding:4px 9px}
 .colors{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px 8px}
@@ -275,7 +276,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const items = [
     {cat:"Masks", name:"Egg mask", note:"Egg head with glasses", img:"img/egg.png", model:"models/egg-mask.json", tex:"models/egg-mask.png", rot:[0, Math.PI, 0]},
     {cat:"Masks", name:"Fried chicken mask", note:"Crispy fried chicken", model:"models/chicken.json", tex:"models/chicken.png", rot:[0, Math.PI, 0]},
-    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", sold:true, rig:"Rigged in Blender, no Auto Setup", img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI / 2, 0]},
+    {cat:"Funny fruits", name:"Tomato", note:"Full-body tomato buddy", sold:true, rig:true, img:"img/tomato.png", model:"models/tomato.json", tex:"models/tomato.png", rot:[0, Math.PI / 2, 0]},
     {cat:"Funny fruits", name:"Strawberry", note:"Chubby strawberry with a leafy top", model:"models/strawberry.json", tex:"models/strawberry.webp"},
     {cat:"Funny fruits", name:"Potato", note:"Cheeky little potato baby", model:"models/potato.json", tex:"models/potato.webp"},
     {cat:"Characters", name:"Minion cat", note:"Fluffy black cat in denim dungarees", model:"models/minion-cat.json", tex:"models/minion-cat.png"}, // exported already facing the viewer
@@ -291,7 +292,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
     {cat:"Characters", name:"Seal man", note:"Half seal, half man, red lips", model:"models/seal-man.json", tex:"models/seal-man.webp"},
     {cat:"Characters", name:"Pigeon guy", note:"Pigeon in an orange 67 hoodie", model:"models/pigeon-guy.json", tex:"models/pigeon-guy.webp"},
     {cat:"Characters", name:"Bear suit", note:"Black bear with big yellow shoes", model:"models/bear-suit.json", tex:"models/bear-suit.webp"},
-    {cat:"Characters", name:"Donkey", note:"Tall grey donkey with huge ears", sold:true, rig:"Rigged in Blender, no Auto Setup", model:"models/donkey.json", tex:"models/donkey.webp"},
+    {cat:"Characters", name:"Donkey", note:"Tall grey donkey with huge ears", sold:true, rig:true, model:"models/donkey.json", tex:"models/donkey.webp"},
     {cat:"Characters", name:"Mushroom guy", note:"Skinny guy with a red mushroom cap", model:"models/mushroom-guy.json", tex:"models/mushroom-guy.webp"},
     {cat:"Characters", name:"Coral guy", note:"Grumpy guy growing coral on his head", model:"models/coral-guy.json", tex:"models/coral-guy.webp"},
     {cat:"Characters", name:"Bread guy", note:"Messy eater with a bread bun hat", model:"models/bread-guy.json", tex:"models/bread-guy.webp"}
@@ -460,7 +461,7 @@ a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
   const show = t => {
     const list = items.filter(i => t === 'All' || i.cat === t);
     grid.innerHTML = list.length ? list.map((i, k) =>
-      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}${i.sold ? '<span class="sold">Sold</span>' : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p>${i.rig ? `<p class="rig">${i.rig}</p>` : ''}</div><span class="no">${i.cat}</span></div>${i.colors ? `<div class="colors" role="group" aria-label="${i.name} color">${i.colors.map(c => `<button type="button" data-tex="${c.tex}" style="--dot:${c.dot}" aria-pressed="${c.tex === i.tex}">${c.name}</button>`).join('')}</div>` : ''}</article>`
+      `<article class="card" style="--i:${k}">${i.img || i.model ? `<div class="pic"${i.model ? ` data-model="${i.model}"` : ''}>${i.img ? `<img src="${i.img}" alt="${i.name}">` : ''}${i.sold ? '<span class="sold">Sold</span>' : ''}</div>` : ph}<div class="meta"><div><h3>${i.name}</h3><p>${i.note}</p></div><span class="no">${i.cat}</span></div>${i.rig ? '<div class="rig"><b>No Auto Setup</b>Rigged in Blender</div>' : ''}${i.colors ? `<div class="colors" role="group" aria-label="${i.name} color">${i.colors.map(c => `<button type="button" data-tex="${c.tex}" style="--dot:${c.dot}" aria-pressed="${c.tex === i.tex}">${c.name}</button>`).join('')}</div>` : ''}</article>`
     ).join('') : '<p class="none">Nothing here yet. Check back soon.</p>';
     for (const b of bar.children) b.setAttribute('aria-selected', b.dataset.t === t);
     mountViewers();
